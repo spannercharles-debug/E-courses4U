@@ -1,0 +1,94 @@
+<!doctype html>
+</div>
+<div id="leadMsg" class="muted" style="margin-top:10px"></div>
+</form>
+</div>
+</section>
+
+<footer>
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+<div>© <span id="year"></span> Your Name</div>
+<div class="muted">Built for GitHub Pages / Netlify — free to host, easy to scale.</div>
+</div>
+</footer>
+</div>
+
+<!-- Modal markup -->
+<div id="modalBackdrop" class="modal-backdrop">
+<div class="modal" id="modalContent">
+<!-- populated by JS -->
+</div>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+// Modal content templates
+const modals = {
+'lead': `<h3>Free chapter</h3><p class='muted'>Enter your email in the form below to receive a free chapter and course preview.</p><div style='margin-top:12px'><button class='btn primary' onclick="document.getElementById('leadEmail').focus(); closeModal()">Add my email</button> <button class='btn ghost' onclick='closeModal()'>Close</button></div>` ,
+'course': `<h3>Course preview</h3><p class='muted'>This course includes short videos, worksheets and templates. You'll get lifetime access after purchase.</p><div style='margin-top:12px'><button class='btn primary' onclick="buyNow(null,'course-focus')">Enroll now</button> <button class='btn ghost' onclick='closeModal()'>Close</button></div>`,
+'preview-ebook': `<h3>Ebook preview</h3><p class='muted'>Read the first chapter instantly. Replace this with an embedded PDF or Gumroad preview link.</p><div style='margin-top:12px'><a href='#' class='btn primary' onclick="buyNow(event,'ebook-productivity')">Buy full ebook</a> <button class='btn ghost' onclick='closeModal()'>Close</button></div>`,
+'syllabus': `<h3>Course syllabus</h3><ol class='muted'><li>Week 1 — Foundations</li><li>Week 2 — Practice</li><li>Week 3 — Tools & templates</li><li>Week 4 — Ship & grow</li></ol><div style='margin-top:12px'><button class='btn primary' onclick="buyNow(null,'course-focus')">Enroll</button> <button class='btn ghost' onclick='closeModal()'>Close</button></div>`,
+'bundle': `<h3>Creator's Bundle</h3><p class='muted'>Includes the ebook, full course, templates and private community access for 60 days.</p><div style='margin-top:12px'><button class='btn primary' onclick="buyNow(null,'bundle-creators')">Buy bundle</button> <button class='btn ghost' onclick='closeModal()'>Close</button></div>`
+};
+
+function openModal(key){
+const backdrop = document.getElementById('modalBackdrop');
+const content = document.getElementById('modalContent');
+content.innerHTML = modals[key] || '<p>Not found</p>';
+backdrop.style.display = 'flex';
+}
+function closeModal(){ document.getElementById('modalBackdrop').style.display='none'; }
+document.getElementById('modalBackdrop').addEventListener('click', (e)=>{ if(e.target.id==='modalBackdrop') closeModal(); });
+
+// buyNow - opens a new tab to the product provider (replace with your real product links)
+const productLinks = {
+'starter-bundle': '#REPLACE_WITH_GUMROAD_OR_PAYHIP_LINK',
+'ebook-productivity': '#REPLACE_WITH_GUMROAD_LINK',
+'course-focus': '#REPLACE_WITH_GUMROAD_LINK',
+'bundle-creators': '#REPLACE_WITH_GUMROAD_LINK'
+};
+
+function buyNow(e, sku){
+if(e) e.preventDefault();
+const url = productLinks[sku] || '#';
+if(url === '#REPLACE_WITH_GUMROAD_OR_PAYHIP_LINK' || url === '#'){
+openModal('lead');
+return;
+}
+window.open(url, '_blank');
+}
+
+// Lead capture (simple front-end behaviour). Replace with real backend integration.
+function submitLead(e){
+e.preventDefault();
+const email = document.getElementById('leadEmail').value.trim();
+const msg = document.getElementById('leadMsg');
+if(!email){ msg.textContent = 'Please enter a valid email.'; return; }
+// In production: send to Mailchimp/ConvertKit/Formspree using their form action / API.
+msg.textContent = 'Thanks — check your inbox for the free chapter (dummy demo).';
+document.getElementById('leadForm').reset();
+}
+
+// Small accessibility enhancements
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+</script>
+
+<!--
+INSTRUCTIONS (replace these placeholders before publishing):
+1) Replace the productLinks values with your Gumroad/Payhip product URLs.
+- Gumroad: create a product, copy the product URL and paste here.
+- Payhip: same idea.
+2) Email signup: replace the lead form behaviour with your provider's form action
+(Mailchimp/ConvertKit/Formspree). For Netlify forms, add 'data-netlify="true"' and a hidden form-name field.
+3) Hosting: push this file as "index.html" to a GitHub repo and enable GitHub Pages, or drag/drop to Netlify — free plans available.
+4) Custom domain: once you earn money, point a custom domain to GitHub Pages or Netlify.
+
+This single-file site is intentionally minimal so it's free to host and easy to scale later.
+-->
+</body>
+</html>
